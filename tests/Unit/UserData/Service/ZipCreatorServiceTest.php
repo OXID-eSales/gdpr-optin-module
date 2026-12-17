@@ -47,6 +47,7 @@ class ZipCreatorServiceTest extends TestCase
         $zipFileName = 'output/test.zip';
         $zipArchiveFactoryMock = $this->createMock(ZipArchiveFactoryInterface::class);
         $zipArchiveFactoryMock
+            ->expects($this->once())
             ->method('create')
             ->with($zipFileName)
             ->willReturn($zipArchiveSpy);

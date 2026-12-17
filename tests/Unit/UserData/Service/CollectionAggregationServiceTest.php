@@ -42,19 +42,19 @@ final class CollectionAggregationServiceTest extends TestCase
         $collector1 = $this->createMock(DataSelectorInterface::class);
         $collector1->method('getCollection')->willReturn($collection2);
         $collector1->method('getSelectionTable')->willReturn($collector1Table = uniqid());
-        $collector1->method('getDataForColumnValue')->with($userId)
+        $collector1->expects($this->once())->method('getDataForColumnValue')->with($userId)
             ->willReturn($collection1Data = $this->getRandomDataArray());
 
         $collector2 = $this->createMock(DataSelectorInterface::class);
         $collector2->method('getCollection')->willReturn($collection1);
         $collector2->method('getSelectionTable')->willReturn($collector2Table = uniqid());
-        $collector2->method('getDataForColumnValue')->with($userId)
+        $collector2->expects($this->once())->method('getDataForColumnValue')->with($userId)
             ->willReturn($collection2Data = $this->getRandomDataArray());
 
         $collector3 = $this->createMock(DataSelectorInterface::class);
         $collector3->method('getCollection')->willReturn($collection1);
         $collector3->method('getSelectionTable')->willReturn($collector3Table = uniqid());
-        $collector3->method('getDataForColumnValue')->with($userId)
+        $collector3->expects($this->once())->method('getDataForColumnValue')->with($userId)
             ->willReturn($collection3Data = $this->getRandomDataArray());
 
         $collectors = [

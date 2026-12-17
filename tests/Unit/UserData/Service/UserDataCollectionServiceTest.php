@@ -26,7 +26,7 @@ class UserDataCollectionServiceTest extends TestCase
         $userId = uniqid();
 
         $collectionAggregationServiceMock = $this->createMock(CollectionAggregationServiceInterface::class);
-        $collectionAggregationServiceMock->method('collectUserData')
+        $collectionAggregationServiceMock->expects($this->once())->method('collectUserData')
             ->with($userId)->willReturn([
                 $tableCollection1Stub = $this->createStub(TableDataCollectionInterface::class),
                 $tableCollection2Stub = $this->createStub(TableDataCollectionInterface::class),

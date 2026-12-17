@@ -103,7 +103,7 @@ abstract class BaseTestCase extends TestCase
             ->onlyMethods(['getRequestParameter'])
             ->setMockClassName('Request_' . md5(serialize($parameters)))
             ->getMock();
-        $request->expects($this->any())
+        $request->expects($this->atLeastOnce())
             ->method('getRequestParameter')
             ->willReturnMap($map);
 

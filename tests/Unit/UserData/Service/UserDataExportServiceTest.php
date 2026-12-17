@@ -36,7 +36,7 @@ class UserDataExportServiceTest extends TestCase
         ];
 
         $userDataCollectionServiceMock = $this->createMock(UserDataCollectionServiceInterface::class);
-        $userDataCollectionServiceMock->method('getUserDataAsFilesList')
+        $userDataCollectionServiceMock->expects($this->once())->method('getUserDataAsFilesList')
             ->with($userId)
             ->willReturn($filesListExample);
 

@@ -66,18 +66,14 @@ class ReviewOptInServiceTest extends TestCase
 
     private function getSut(bool $configValue, int|null $checkboxStatus): ReviewOptInInterface
     {
-        $mssMock = $this->createMock(ModuleSettingServiceInterface::class);
-        $mssMock->expects($this->any())
-            ->method('getBoolean')
-            ->with(ModuleSettings::REVIEW_OPT_IN, GdprOptinModule::MODULE_ID)
-            ->willReturn($configValue);
+        $mssStub = $this->createStub(ModuleSettingServiceInterface::class);
+        $mssStub->method('getBoolean')
+            ->willReturnMap([[ModuleSettings::REVIEW_OPT_IN, GdprOptinModule::MODULE_ID, $configValue]]);
 
-        $settingsService = new ModuleSettings($mssMock);
+        $settingsService = new ModuleSettings($mssStub);
 
-        $request = $this->getMockBuilder(Request::class)
-            ->getMock();
-        $request->expects($this->any())
-            ->method('getRequestParameter')
+        $request = $this->createStub(Request::class);
+        $request->method('getRequestParameter')
             ->willReturnMap([['rvw_oegdproptin', null, $checkboxStatus]]);
         $this->assertSame($checkboxStatus, $request->getRequestParameter('rvw_oegdproptin'));
 
