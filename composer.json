@@ -15,7 +15,7 @@
   "prefer-stable": true,
   "prefer-dist": true,
   "require": {
-    "php": "^8.3",
+    "php": "^8.4",
     "symfony/filesystem": "*",
     "ext-zip": "*"
   },
@@ -23,7 +23,7 @@
     "phpstan/phpstan": "^1.8.11",
     "squizlabs/php_codesniffer": "3.*",
     "phpmd/phpmd": "^2.11",
-    "oxid-esales/oxideshop-ce": "dev-b-7.6.x",
+    "oxid-esales/oxideshop-ce": "dev-b-7.7.x",
     "phpunit/phpunit": "^12.5",
     "mikey179/vfsstream": "~1.6.8",
     "codeception/codeception": "^5.3",
@@ -31,11 +31,11 @@
     "codeception/module-db": "^3.2",
     "codeception/module-filesystem": "^3.0",
     "codeception/module-webdriver": "^4.0",
-    "oxid-esales/codeception-modules": "dev-b-7.6.x",
-    "oxid-esales/codeception-page-objects": "dev-b-7.6.x"
+    "oxid-esales/codeception-modules": "dev-b-7.7.x",
+    "oxid-esales/codeception-page-objects": "dev-b-7.7.x"
   },
   "conflict": {
-      "oxid-esales/oxideshop-ce": "<7.6"
+      "oxid-esales/oxideshop-ce": "<7.7"
   },
   "autoload": {
     "psr-4": {

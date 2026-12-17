@@ -31,19 +31,18 @@ perl -pi\
   containers/httpd/project.conf
 
 perl -pi\
-  -e 's#PHP_VERSION=.*#PHP_VERSION=8.3#g;'\
+  -e 's#PHP_VERSION=.*#PHP_VERSION=8.4#g;'\
   .env
 
 docker compose up --build -d php
 
 docker compose exec -T php git config --global --add safe.directory /var/www
 
-$SCRIPT_PATH/parts/shared/require_shop_edition_packages.sh -e"${edition}" -v"dev-b-7.6.x"
-$SCRIPT_PATH/parts/shared/require_twig_components.sh -e"${edition}" -b"b-7.6.x"
-$SCRIPT_PATH/parts/shared/require.sh -n"oxid-esales/developer-tools" -v"dev-b-7.6.x"
-$SCRIPT_PATH/parts/shared/require.sh -n"oxid-esales/oxideshop-doctrine-migration-wrapper" -v"dev-b-7.6.x"
-$SCRIPT_PATH/parts/shared/require_demodata_package.sh -e"${edition}" -b"b-7.6.x"
-$SCRIPT_PATH/parts/shared/require_theme.sh -t"apex" -b"b-7.6.x"
+$SCRIPT_PATH/parts/shared/require_shop_edition_packages.sh -e"${edition}" -v"dev-b-7.7.x"
+$SCRIPT_PATH/parts/shared/require_twig_components.sh -e"${edition}" -b"b-7.7.x"
+$SCRIPT_PATH/parts/shared/require.sh -n"oxid-esales/developer-tools" -v"dev-b-7.7.x"
+$SCRIPT_PATH/parts/shared/require_demodata_package.sh -e"${edition}" -b"b-7.7.x"
+$SCRIPT_PATH/parts/shared/require_theme.sh -t"apex" -b"b-7.7.x"
 
 docker compose exec -T -w /var/www php \
        composer config allow-plugins.oxid-esales/oxideshop-composer-plugin true
@@ -55,7 +54,7 @@ make up
 $SCRIPT_PATH/parts/shared/setup_database.sh --no-demodata
 
 docker compose exec -T php vendor/bin/oe-console oe:module:install ./
-docker compose exec -T php vendor/bin/oe-eshop-doctrine_migration migrations:migrate
+docker compose exec -T php vendor/bin/oe-console oe:database:migrate
 docker compose exec -T php vendor/bin/oe-eshop-db_views_generate
 docker compose exec -T php vendor/bin/oe-console oe:module:activate oegdproptin
 docker compose exec -T php vendor/bin/oe-console oe:theme:activate apex
